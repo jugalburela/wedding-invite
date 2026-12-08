@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vivah & Amor — Indian-Spanish Hindu Wedding Invitation Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            royal: ['"Cinzel Decorative"', 'serif'],
+            sans: ['Inter', '"Noto Sans Devanagari"', '"Noto Sans Telugu"', 'sans-serif'],
+          },
+          colors: {
+            saffron: {
+              50: '#FFFDF5',
+              100: '#FEF7E0',
+              200: '#FDE8B0',
+              400: '#F59E0B',
+              500: '#D97706',
+              600: '#B45309',
+            },
+            crimson: {
+              700: '#9B1C1C',
+              800: '#7F1D1D',
+              900: '#581212',
+            },
+            terracotta: {
+              500: '#C2593F',
+              600: '#A6442C',
+            },
+            ivory: '#FBF8F1',
+            gold: '#C89D46'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom ornamental backgrounds & smooth card physics */
+    body {
+      background-color: #FBF8F1;
+      color: #291D18;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mandala-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(200, 157, 70, 0.16) 0%, transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(155, 28, 28, 0.12) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C89D46' stroke-width='0.6' stroke-opacity='0.18'%3E%3Ccircle cx='40' cy='40' r='32'/%3E%3Ccircle cx='40' cy='40' r='22'/%3E%3Cpath d='M40 8 L46 34 L72 40 L46 46 L40 72 L34 46 L8 40 L34 34 Z'/%3E%3Cpath d='M17 17 L40 31 L63 17 L49 40 L63 63 L40 49 L17 63 L31 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .guest-card-shadow {
+      box-shadow: 0 24px 60px -15px rgba(88, 18, 18, 0.35), 0 0 0 1px rgba(200, 157, 70, 0.35);
+    }
+
+    /* Hide scrollbars cleanly inside slide cards */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-slow-spin {
+      animation: slowSpin 48s linear infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amber-200 selection:text-crimson-900">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-crimson-900 text-ivory border border-gold/60 px-4 py-3 rounded-2xl shadow-2xl text-sm font-medium transition-all duration-300 max-w-[92vw]">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 1: COUPLE / CLIENT INTAKE & INVITATION BUILDER                   -->
+  <!-- ===================================================================== -->
+  <div id="builder-view" class="min-h-screen flex flex-col">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-amber-200/80 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-crimson-800 to-terracotta-500 text-amber-200 flex items-center justify-center shadow-md border border-gold/50">
+            <!-- Mandala / Lotus Emblem -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 3C14.5 7 15 10.5 12 14C9 10.5 9.5 7 12 3Z" />
+              <path d="M12 14C16 12.5 19.5 13 21 15.5C18 18 14.5 17.5 12 14Z" />
+              <path d="M12 14C8 12.5 4.5 13 3 15.5C6 18 9.5 17.5 12 14Z" />
+              <path d="M6 19.5H18" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-xl sm:text-2xl font-bold text-crimson-900 leading-tight">Vivah & Amor Studio</h1>
+            <p class="text-xs text-stone-600">Indian–Spanish Hindu Wedding Invitation Builder</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="resetToSample()" class="px-3 py-2 text-xs font-medium text-stone-600 hover:text-crimson-800 bg-amber-100/70 hover:bg-amber-100 rounded-xl transition">
+            Reset Sample
+          </button>
+          <button onclick="openGuestPreview()" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-ivory bg-gradient-to-r from-crimson-800 to-terracotta-600 hover:from-crimson-900 hover:to-terracotta-600 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+            <span>Preview Guest Story</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Wizard Progress Stepper -->
+    <div class="bg-amber-50/80 border-b border-amber-200/60 px-4 py-3 overflow-x-auto no-scrollbar">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 min-w-[540px]" id="wizard-tabs">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Main Form Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+      <div id="wizard-step-container" class="bg-white rounded-3xl shadow-sm border border-amber-200/80 p-5 sm:p-8">
+        <!-- Active Step Form Rendered Here -->
+      </div>
+
+      <!-- Bottom Wizard Navigation -->
+      <div class="mt-6 flex items-center justify-between gap-3">
+        <button id="btn-prev-step" onclick="changeStep(-1)" class="px-5 py-3 rounded-2xl border border-stone-300 bg-white text-stone-700 font-medium text-sm hover:bg-stone-50 transition disabled:opacity-40">
+          ← Previous Section
+        </button>
+        <div class="text-xs text-stone-500 hidden sm:block">Auto-saved locally in your browser</div>
+        <button id="btn-next-step" onclick="changeStep(1)" class="px-6 py-3 rounded-2xl bg-crimson-800 text-ivory font-semibold text-sm hover:bg-crimson-900 shadow-md transition">
+          Next Section →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODE 2: INTERACTIVE GUEST EXPERIENCE (LANGUAGE SPLASH + SWIPE DECK)   -->
+  <!-- ===================================================================== -->
+  <div id="guest-view" class="fixed inset-0 z-50 hidden bg-crimson-900 mandala-bg flex flex-col items-center justify-center overflow-hidden select-none">
+
+    <!-- Top Floating Bar (Preview Return / Language Switcher) -->
+    <div class="w-full max-w-md px-4 pt-3 pb-1 flex items-center justify-between z-30">
+      <button id="exit-preview-btn" onclick="exitGuestPreview()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 hover:bg-black/50 text-amber-100 text-xs font-medium backdrop-blur-md border border-gold/30 transition">
+        <span>← Edit Invite</span>
+      </button>
+      <div id="spacer-left" class="w-16"></div>
+
+      <button id="switch-lang-pill" onclick="showLanguageSplash()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 hover:bg-black/50 text-amber-100 text-xs font-medium backdrop-blur-md border border-gold/30 transition">
+        <span>🌐</span>
+        <span id="current-lang-label">English</span>
+      </button>
+    </div>
+
+    <!-- STEP 1: LANGUAGE SELECTOR SPLASH SCREEN -->
+    <div id="language-splash" class="w-full max-w-md flex-1 flex flex-col items-center justify-center px-6 py-6 text-center animate-fade-up">
+      <div class="relative w-24 h-24 mb-5 flex items-center justify-center">
+        <svg class="w-24 h-24 text-gold/40 animate-slow-spin" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="50" cy="50" r="46" stroke-dasharray="4 3"/>
+          <circle cx="50" cy="50" r="36"/>
+          <path d="M50 4 L58 42 L96 50 L58 58 L50 96 L42 58 L4 50 L42 42 Z"/>
+          <path d="M17 17 L50 38 L83 17 L62 50 L83 83 L50 62 L17 83 L38 50 Z"/>
+        </svg>
+        <span class="absolute text-3xl text-amber-200 font-royal">ॐ</span>
+      </div>
+
+      <p class="text-amber-300/90 uppercase tracking-[0.22em] text-[11px] font-semibold mb-2">
+        Shubh Vivah • Boda Hindú-Española
+      </p>
+      <h2 id="splash-couple-names" class="font-display text-3xl sm:text-4xl font-bold text-ivory mb-2">
+        Aarav & Lucía
+      </h2>
+      <p id="splash-dates-city" class="text-amber-100/80 text-sm mb-8">
+        Udaipur, India • November 2026
+      </p>
+
+      <div class="w-full bg-ivory/95 backdrop-blur-md rounded-3xl p-6 guest-card-shadow border border-gold/50">
+        <p class="font-display text-xl font-bold text-crimson-900 mb-1">Choose Your Language</p>
+        <p class="text-xs text-stone-600 mb-5">Elige tu idioma preferido • अपनी भाषा चुनें</p>
+
+        <div id="language-buttons-grid" class="grid grid-cols-1 gap-3">
+          <!-- Language Choice Buttons Injected Dynamically -->
+        </div>
+      </div>
+
+      <p class="mt-6 text-amber-200/70 text-xs">
+        Tap a language to open your interactive invitation
+      </p>
+    </div>
+
+    <!-- STEP 2: TOUCH & SLIDE STORY DECK -->
+    <div id="story-deck-wrapper" class="hidden w-full max-w-md flex-1 flex flex-col px-3 sm:px-4 pb-4 pt-1 overflow-hidden">
+      <!-- Instagram-style Story Progress Segments -->
+      <div id="story-progress-bars" class="flex items-center gap-1.5 mb-2.5 px-1">
+        <!-- Segments injected dynamically -->
+      </div>
+
+      <!-- Main Swipeable Card Viewport -->
+      <div id="swipe-area" class="relative flex-1 w-full bg-ivory rounded-[28px] guest-card-shadow border-2 border-gold/50 overflow-hidden flex flex-col">
+        <!-- Decorative Corner Motifs -->
+        <div class="pointer-events-none absolute top-0 left-0 w-16 h-16 border-t-4 border-l-4 border-gold/40 rounded-tl-[26px] z-20"></div>
+        <div class="pointer-events-none absolute top-0 right-0 w-16 h-16 border-t-4 border-r-4 border-gold/40 rounded-tr-[26px] z-20"></div>
+        <div class="pointer-events-none absolute bottom-0 left-0 w-16 h-16 border-b-4 border-l-4 border-gold/40 rounded-bl-[26px] z-20"></div>
+        <div class="pointer-events-none absolute bottom-0 right-0 w-16 h-16 border-b-4 border-r-4 border-gold/40 rounded-br-[26px] z-20"></div>
+
+        <!-- Slide Content Container -->
+        <div id="slide-content" class="flex-1 overflow-y-auto no-scrollbar p-6 sm:p-7 flex flex-col justify-between relative z-10">
+          <!-- Active Slide Rendered Here -->
+        </div>
+
+        <!-- Bottom Touch / Click Slide Controls -->
+        <div class="relative z-20 bg-amber-50/95 border-t border-amber-200/80 px-4 py-3 flex items-center justify-between gap-2">
+          <button id="btn-slide-prev" onclick="navigateSlide(-1)" class="px-3.5 py-2 rounded-xl bg-white border border-amber-300 text-crimson-900 text-xs font-semibold hover:bg-amber-100 active:scale-95 transition disabled:opacity-35">
+            ← <span id="lbl-prev">Prev</span>
+          </button>
+
+          <div class="flex flex-col items-center">
+            <span id="slide-counter" class="text-[11px] font-bold text-crimson-900 tracking-wider">1 / 6</span>
+            <span id="lbl-swipe-hint" class="text-[10px] text-stone-500">Swipe or tap</span>
+          </div>
+
+          <button id="btn-slide-next" onclick="navigateSlide(1)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-crimson-800 to-terracotta-600 text-ivory text-xs font-semibold shadow-sm hover:opacity-95 active:scale-95 transition">
+            <span id="lbl-next">Next</span> →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & MULTILINGUAL DATA ENGINE                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Language Metadata & Static UI Translations for Guest Experience
+     */
+    const LANG_META = {
+      en: {
+        code: 'en',
+        nativeName: 'English',
+        subtitle: 'Continue in English',
+        flag: '🇬🇧',
+        blessingTop: 'Shree Ganeshaya Namah • Con la bendición de Dios',
+        togetherWith: 'Together with their loving families',
+        cordiallyInvite: 'joyfully invite you to celebrate their Hindu–Spanish Wedding',
+        ourStoryTitle: 'Two Cultures, One Sacred Fire',
+        hostsTitle: 'Hosted With Love By',
+        brideSideLabel: 'Family of',
+        groomSideLabel: 'Family of',
+        ritualGuideLabel: 'Cultural & Ritual Guide',
+        dressCodeLabel: 'Dress Code',
+        venueLabel: 'Venue & Location',
+        openMap: 'Open in Maps',
+        rsvpTitle: 'RSVP & Blessings',
+        rsvpSubtitle: 'Please confirm your presence so we can prepare with love',
+        guestNamePlaceholder: 'Your Full Name(s)',
+        attendingYes: 'Joyfully Attending 🎉',
+        attendingNo: 'Regretfully Unable to Attend 💌',
+        guestCountLabel: 'Number of Guests',
+        dietaryLabel: 'Dietary Preference',
+        notesPlaceholder: 'Song request, arrival flight, or warm wishes...',
+        sendWhatsappRsvp: 'Send RSVP via WhatsApp',
+        addToCalendar: 'Save Dates (.ics Calendar)',
+        prev: 'Back',
+        next: 'Next',
+        swipeHint: 'Swipe left/right to explore'
+      },
+      es: {
+        code: 'es',
+        nativeName: 'Español',
+        subtitle: 'Continuar en Español',
+        flag: '🇪🇸',
+        blessingTop: 'Shree Ganeshaya Namah • Con la bendición de nuestras familias',
+        togetherWith: 'Junto con sus amadas familias',
+        cordiallyInvite: 'tienen el honor de invitarte a celebrar su Boda Hindú–Española',
+        ourStoryTitle: 'Dos Culturas, Un Fuego Sagrado',
+        hostsTitle: 'Nuestras Familias Anfitrionas',
+        brideSideLabel: 'Familia de',
+        groomSideLabel: 'Familia de',
+        ritualGuideLabel: 'Guía Cultural y del Ritual',
+        dressCodeLabel: 'Código de Vestimenta',
+        venueLabel: 'Lugar y Ubicación',
+        openMap: 'Ver en Mapa',
+        rsvpTitle: 'Confirma tu Asistencia (RSVP)',
+        rsvpSubtitle: 'Por favor confírmanos tu asistencia para prepararlo todo con cariño',
+        guestNamePlaceholder: 'Tu Nombre Completo',
+        attendingYes: '¡Asistiré con mucha alegría! 🎉',
+        attendingNo: 'No podré asistir, les envío mi cariño 💌',
+        guestCountLabel: 'Número de Personas',
+        dietaryLabel: 'Preferencia Alimentaria',
+        notesPlaceholder: 'Canción favorita, alergias o buenos deseos...',
+        sendWhatsappRsvp: 'Enviar RSVP por WhatsApp',
+        addToCalendar: 'Guardar en Calendario (.ics)',
+        prev: 'Anterior',
+        next: 'Siguiente',
+        swipeHint: 'Desliza hacia los lados'
+      },
+      hi: {
+        code: 'hi',
+        nativeName: 'हिन्दी (Hindi)',
+        subtitle: 'हिन्दी में निमंत्रण देखें',
+        flag: '🇮🇳',
+        blessingTop: '॥ श्री गणेशाय नमः ॥ शुभ विवाह निमंत्रण',
+        togetherWith: 'परमपिता परमेश्वर की असीम अनुकम्पा से',
+        cordiallyInvite: 'के पावन हिन्दू–स्पैनिश विवाह समारोह में आप सपरिवार सादर आमंत्रित हैं',
+        ourStoryTitle: 'दो संस्कृतियाँ, एक पवित्र बंधन',
+        hostsTitle: 'स्वागताकांक्षी परिवार',
+        brideSideLabel: 'परिवार —',
+        groomSideLabel: 'परिवार —',
+        ritualGuideLabel: 'रीति-रिवाज एवं महत्व',
+        dressCodeLabel: 'परिधान (ड्रेस कोड)',
+        venueLabel: 'विवाह स्थल',
+        openMap: 'मैप देखें',
+        rsvpTitle: 'आगमन सूचना (RSVP)',
+        rsvpSubtitle: 'कृपया अपनी उपस्थिति की पुष्टि करें',
+        guestNamePlaceholder: 'आपका शुभ नाम',
+        attendingYes: 'हम सपरिवार अवश्य पधारेंगे 🎉',
+        attendingNo: 'असमर्थ हैं, हमारी हार्दिक शुभकामनाएँ 💌',
+        guestCountLabel: 'मेहमानों की संख्या',
+        dietaryLabel: 'भोजन प्राथमिकता',
+        notesPlaceholder: 'विशेष संदेश या शुभकामनाएँ...',
+        sendWhatsappRsvp: 'WhatsApp पर RSVP भेजें',
+        addToCalendar: 'कैलेंडर में जोड़ें (.ics)',
+        prev: 'पिछला',
+        next: 'आगे बढ़ें',
+        swipeHint: 'आगे देखने के लिए स्वाइप करें'
+      },
+      te: {
+        code: 'te',
+        nativeName: 'తెలుగు (Telugu)',
+        subtitle: 'తెలుగులో ఆహ్వానం చూడండి',
+        flag: '🪔',
+        blessingTop: '॥ శ్రీ గణేశాయ నమః ॥ శుభ వివాహ ఆహ్వాన పత్రిక',
+        togetherWith: 'ఇరువురి కుటుంబ సభ్యుల ఆశీస్సులతో',
+        cordiallyInvite: 'వారి హిందూ–స్పానిష్ వివాహ మహోత్సవానికి మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము',
+        ourStoryTitle: 'రెండు సంస్కృతులు, ఒక పవిత్ర బంధం',
+        hostsTitle: 'ఆహ్వానించు కుటుంబాలు',
+        brideSideLabel: 'కుటుంబం —',
+        groomSideLabel: 'కుటుంబం —',
+        ritualGuideLabel: 'సంప్రదాయం & విశిష్టత',
+        dressCodeLabel: 'వస్త్రధారణ',
+        venueLabel: 'వేదిక & చిరునామా',
+        openMap: 'మ్యాప్ చూడండి',
+        rsvpTitle: 'హాజరు నిర్ధారణ (RSVP)',
+        rsvpSubtitle: 'దయచేసి మీ రాకను తెలియజేయండి',
+        guestNamePlaceholder: 'మీ పూర్తి పేరు',
+        attendingYes: 'తప్పకుండా హాజరవుతాము 🎉',
+        attendingNo: 'హాజరు కాలేకపోతున్నాము, శుభాకాంక్షలు 💌',
+        guestCountLabel: 'అతిథుల సంఖ్య',
+        dietaryLabel: 'ఆహార ప్రాధాన్యత',
+        notesPlaceholder: 'మీ శుభాకాంక్షలు లేదా సందేశం...',
+        sendWhatsappRsvp: 'WhatsApp ద్వారా RSVP పంపండి',
+        addToCalendar: 'క్యాలెండర్‌లో సేవ్ చేయండి',
+        prev: 'వెనుకకు',
+        next: 'తదుపరి',
+        swipeHint: 'తదుపరి పేజీ కోసం స్వైప్ చేయండి'
+      }
+    };
+
+    /**
+     * Default Rich Sample Wedding State (Indian-Spanish Hindu Fusion)
+     */
+    const DEFAULT_WEDDING_DATA = {
+      partner1: 'Aarav Sharma',
+      partner1Hint: 'Ah-ruhv Shar-mah',
+      partner2: 'Lucía Fernández',
+      partner2Hint: 'Loo-see-ah Fer-nahn-deth',
+      partner1Parents: 'Mrs. Meera & Mr. Rajesh Sharma (New Delhi, India)',
+      partner2Parents: 'Sra. Carmen & Sr. Alejandro Fernández (Sevilla, Spain)',
+      weddingDatesDisplay: 'November 20 – 22, 2026',
+      cityCountry: 'Udaipur, Rajasthan, India',
+      mainVenue: 'The Leela Palace & Lake Pichola Courtyard',
+      mainMapUrl: 'https://maps.google.com/?q=The+Leela+Palace+Udaipur',
+      travelNote: 'Complimentary airport transfers from Maharana Pratap Airport (UDR). Visa & hotel concierge details available on request.',
+      enabledLangs: ['en', 'es', 'hi'],
+      welcomeNote: {
+        en: 'From sunlit plazas in Seville to the sacred ghats of Udaipur, our journey brings together Spanish warmth and timeless Hindu traditions. We would be deeply honored to have you bless our union around the sacred fire.',
+        es: 'Desde las plazas soleadas de Sevilla hasta los palacios de Udaipur, nuestro camino une la alegría española con las sagradas tradiciones hindúes. Será un honor contar con tu presencia y bendiciones.',
+        hi: 'सेविल की सुनहरी गलियों से उदयपुर की झीलों तक, हमारा यह सफर स्पेनिश प्रेम और सनातन हिंदू परंपराओं का संगम है। अग्नि के समक्ष हमारे इस पवित्र मिलन में आपका आशीर्वाद हमारे लिए अमूल्य है।',
+        te: 'సెవిల్లె వీధుల నుండి ఉదయపూర్ రాజభవనాల వరకు, మా ప్రయాణం స్పానిష్ ఆప్యాయతను మరియు పవిత్ర హిందూ సంప్రదాయాలను కలుపుతోంది. మీ ఆశీస్సుల కోసం ఎదురుచూస్తున్నాము.'
+      },
+      rsvpWhatsapp: '34600123456',
+      rsvpDeadline: 'October 1, 2026',
+      dietaryOptions: ['Vegetarian', 'Jain (No Root Veg)', 'Vegan', 'Non-Vegetarian', 'Gluten-Free / Allergies'],
+      whatsappInviteIntro: 'Namaste & ¡Hola! 🙏✨ You are warmly invited to the Hindu–Spanish Wedding of Aarav & Lucía! Tap the link below, choose your language, and swipe through our wedding story:',
+      events: [
+        {
+          id: 'evt-1',
+          icon: '🍷',
+          tag: 'Fusion Welcome • Bienvenida',
+          date: 'Friday, Nov 20, 2026',
+          time: '5:30 PM – 9:30 PM',
+          venue: 'Sheesh Mahal Terrace, Udaipur',
+          mapUrl: 'https://maps.google.com/?q=The+Leela+Palace+Udaipur',
+          title: {
+            en: 'Chai, Tapas & Sunset Tilak Welcome',
+            es: 'Bienvenida de Chai, Tapas y Tilak al Atardecer',
+            hi: 'चाय, तापस एवं तिलक स्वागत समारोह',
+            te: 'చాయ్, తాపస్ & తిలక్ స్వాగత వేడుక'
+          },
+          dressCode: {
+            en: 'Mediterranean Linen & Pastel Kurtas',
+            es: 'Lino Mediterráneo y Kurtas Pastel',
+            hi: 'हल्के पेस्टल कुर्ते और लिनेन परिधान',
+            te: 'లేత రంగుల కుర్తాలు మరియు లినెన్ దుస్తులు'
+          },
+          ritualInfo: {
+            en: 'Guests are welcomed at the palace gates with traditional garlands, rosewater, and a sacred crimson Tilak mark on the forehead—symbolizing honor and auspiciousness—paired with Spanish tapas and masala chai.',
+            es: 'Recibiremos a cada invitado con guirnaldas de flores, agua de rosas y el sagrado Tilak en la frente (símbolo de respeto y buena fortuna), acompañado de tapas españolas y masala chai.',
+            hi: 'अतिथियों का स्वागत फूलों की माला, गुलाब जल और माथे पर शुभ तिलक लगाकर किया जाएगा, साथ ही भारतीय चाय और स्पेनिश व्यंजनों का आनंद रहेगा।',
+            te: 'అతిథులకు పూలమాలలు, పన్నీరు మరియు నుదుట శుభ తిలకంతో స్వాగతం పలుకుతూ చాయ్ మరియు స్పానిష్ వంటకాలు వడ్డించబడతాయి.'
+          }
+        },
+        {
+          id: 'evt-2',
+          icon: '🌼',
+          tag: 'Sacred Turmeric & Henna',
+          date: 'Saturday, Nov 21, 2026',
+          time: '10:30 AM – 2:30 PM',
+          venue: 'Marigold Courtyard Gardens',
+          mapUrl: 'https://maps.google.com/?q=The+Leela+Palace+Udaipur',
+          title: {
+            en: 'Haldi & Mehndi Fiesta',
+            es: 'Fiesta de Haldi (Cúrcuma) y Mehndi (Henna)',
+            hi: 'हल्दी एवं मेहंदी उत्सव',
+            te: 'హల్దీ & మెహందీ వేడుక'
+          },
+          dressCode: {
+            en: 'Marigold Yellow, Mustard & Vibrant Florals',
+            es: 'Amarillo Caléndula, Mostaza y Estampados Florales',
+            hi: 'पीले एवं गेंदे के फूलों के रंग के परिधान',
+            te: 'పసుపు మరియు బంతిపూల రంగు దుస్తులు'
+          },
+          ritualInfo: {
+            en: 'Family and friends apply fragrant turmeric paste (Haldi) to bless the couple with radiance and ward off evil eye, followed by intricate organic Henna (Mehndi) art for guests accompanied by folk music and sangria.',
+            es: 'Familiares y amigos aplican pasta de cúrcuma (Haldi) para bendecir a los novios con prosperidad, seguido de tatuajes naturales de henna (Mehndi) con música folclórica y sangría.',
+            hi: 'परिवार और मित्र वर-वधू को शुभ हल्दी लगाकर मंगलकामनाएँ देते हैं, जिसके बाद लोक संगीत के बीच मेहंदी रचाई जाती है।',
+            te: 'బంధుమిత్రులు వధూవరులకు పసుపు రాసి ఆశీర్వదిస్తారు, అనంతరం జానపద సంగీతం మధ్య మెహందీ వేడుక జరుగుతుంది.'
+          }
+        },
+        {
+          id: 'evt-3',
+          icon: '💃',
+          tag: 'Bollywood Meets Flamenco',
+          date: 'Saturday, Nov 21, 2026',
+          time: '7:30 PM – Late',
+          venue: 'Grand Darbar Ballroom',
+          mapUrl: 'https://maps.google.com/?q=The+Leela+Palace+Udaipur',
+          title: {
+            en: 'Sangeet & Noche de Flamenco',
+            es: 'Sangeet y Noche de Flamenco',
+            hi: 'संगीत एवं फ्लेमेंको संध्या',
+            te: 'సంగీత్ & ఫ్లెమింగో నైట్'
+          },
+          dressCode: {
+            en: 'Indo-Western Glamour, Lehengas & Evening Suits',
+            es: 'Gala Indo-Española, Lehengas y Traje de Noche',
+            hi: 'इंडो-वेस्टर्न, लहंगा एवं शाम के उत्सव परिधान',
+            te: 'ఇండో-వెస్ట్రన్, లెహంగాలు మరియు పార్టీ దుస్తులు'
+          },
+          ritualInfo: {
+            en: 'Sangeet means "sung together." Both families take the stage for choreographed Bollywood dances, Spanish Sevillanas, acoustic guitar, and joyful toasts celebrating the union of two families.',
+            es: 'Sangeet significa "cantar juntos". Ambas familias suben al escenario con bailes de Bollywood, Sevillanas, guitarra española y brindis celebrando la unión de ambas familias.',
+            hi: 'संगीत संध्या में दोनों परिवार बॉलीवुड नृत्य और स्पेनिश फ्लेमेंको की मनमोहक प्रस्तुतियों के साथ खुशियां मनाते हैं।',
+            te: 'సంగీత్ వేడుకలో ఇరు కుటుంబాలు బాలీవుడ్ నృత్యాలు మరియు స్పానిష్ ఫ్లెమింగో ప్రదర్శనలతో సందడి చేస్తాయి.'
+          }
+        },
+        {
+          id: 'evt-4',
+          icon: '🔥',
+          tag: 'Main Hindu Ceremony • Ceremonia Principal',
+          date: 'Sunday, Nov 22, 2026',
+          time: '4:00 PM – 7:30 PM',
+          venue: 'Lakefront Sacred Mandap',
+          mapUrl: 'https://maps.google.com/?q=The+Leela+Palace+Udaipur',
+          title: {
+            en: 'Royal Baraat & Sacred Hindu Pheras',
+            es: 'Baraat Real y Ceremonia Sagrada de los Pheras',
+            hi: 'शाही बारात एवं पाणिग्रहण (सात फेरे)',
+            te: 'రాజ బారాత్ & పవిత్ర వివాహ వేడుక (ఏడడుగులు)'
+          },
+          dressCode: {
+            en: 'Traditional Indian Attire or Formal Pastel/Jewel Tones (No Black)',
+            es: 'Traje Tradicional Indio o Etiqueta en Tonos Joya/Pastel (Evitar Negro)',
+            hi: 'पारंपरिक भारतीय परिधान (साड़ी, शेरवानी, कुर्ता)',
+            te: 'సంప్రదాయ భారతీయ వస్త్రధారణ (చీరలు, కుర్తాలు)'
+          },
+          ritualInfo: {
+            en: 'Starts with the lively Baraat groom procession, Jaimala flower garland exchange, Kanyadaan, and the Saptapadi (Seven Vows) around Agni (the sacred fire witness), blending Vedic mantras with Spanish Arras unity coins.',
+            es: 'Comienza con la alegre procesión del novio (Baraat), el intercambio de guirnaldas (Jaimala) y las Siete Vueltas (Saptapadi) alrededor del fuego sagrado Agni, uniendo mantras védicos con las Arras españolas.',
+            hi: 'शाही बारात के स्वागत और जयमाला के पश्चात, वैदिक मंत्रों और पवित्र अग्नि को साक्षी मानकर सात फेरे (सप्तपदी) एवं स्पेनिश आरास की रस्म संपन्न होगी।',
+            te: 'బారాత్ ఊరేగింపు, జయమాల అనంతరం పవిత్ర అగ్ని సాక్షిగా వేద మంత్రాల మధ్య సప్తపది (ఏడడుగులు) మరియు స్పానిష్ సంప్రదాయ వేడుక జరుగుతుంది.'
+          }
+        },
+        {
+          id: 'evt-5',
+          icon: '🥂',
+          tag: 'Grand Gala Dinner',
+          date: 'Sunday, Nov 22, 2026',
+          time: '8:30 PM – 1:00 AM',
+          venue: 'Guava Garden Pavilion',
+          mapUrl: 'https://maps.google.com/?q=The+Leela+Palace+Udaipur',
+          title: {
+            en: 'Royal Reception & Fiesta Under the Stars',
+            es: 'Banquete Real y Fiesta Bajo las Estrellas',
+            hi: 'भव्य प्रीतिभोज (रिसेप्शन)',
+            te: 'వివాహ విందు (రిసెప్షన్)'
+          },
+          dressCode: {
+            en: 'Black Tie, Royal Sarees or Cocktail Couture',
+            es: 'Etiqueta / Gala, Saris Reales o Vestido Largo',
+            hi: 'औपचारिक पार्टी परिधान एवं शाही साड़ियाँ',
+            te: 'ఫార్మల్ సూట్లు మరియు పట్టు చీరలు'
+          },
+          ritualInfo: {
+            en: 'Celebrate the newlyweds with a royal feast blending Rajasthani delicacies and Spanish paella, heartfelt speeches, first dance, and late-night music.',
+            es: 'Celebremos a los recién casados con un banquete que fusiona alta cocina india y paella española, discursos emotivos, primer baile y fiesta.',
+            hi: 'नवविवाहित युगल के सम्मान में राजस्थानी और स्पेनिश व्यंजनों से सजा भव्य रात्रिभोज और उत्सव।',
+            te: 'నూతన వధూవరులను ఆశీర్వదిస్తూ భారతీయ మరియు స్పానిష్ వంటకాలతో కూడిన విందు మరియు వేడుక.'
+          }
+        }
+      ]
+    };
+
+    // App State
+    let weddingData = JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+    let currentWizardStep = 0;
+    let activeEditLang = 'en'; // Language tab inside builder for multilingual fields
+    let guestLang = 'en';
+    let currentSlideIndex = 0;
+    let isPreviewMode = false;
+
+    const WIZARD_STEPS = [
+      { id: 'couple', title: '1. Couple & Families', icon: '💑' },
+      { id: 'languages', title: '2. Languages & Venue', icon: '🌍' },
+      { id: 'events', title: '3. Events & Rituals', icon: '🪔' },
+      { id: 'share', title: '4. RSVP & Share Link', icon: '📲' }
+    ];
+
+    /**
+     * UTF-8 Safe Base64 Encode / Decode for URL Hash Sharing
+     */
+    function encodeInvitePayload(obj) {
+      try {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let binString = '';
+        bytes.forEach(b => { binString += String.fromCharCode(b); });
+        return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) {
+        console.error('Encode error:', e);
+        return '';
+      }
+    }
+
+    function decodeInvitePayload(hashStr) {
+      try {
+        let base64 = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) base64 += '=';
+        const binString = atob(base64);
+        const bytes = new Uint8Array(binString.length);
+        for (let i = 0; i < binString.length; i++) {
+          bytes[i] = binString.charCodeAt(i);
+        }
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      } catch (e) {
+        console.error('Decode error:', e);
+        return null;
+      }
+    }
+
+    /**
+     * Toast Message Helper
+     */
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    /**
+     * Save & Load Local Draft
+     */
+    function saveDraftLocally() {
+      try {
+        localStorage.setItem('vivah_amor_draft_v1', JSON.stringify(weddingData));
+      } catch (e) {}
+    }
+
+    function loadInitialState() {
+      // Check if URL contains #invite=...
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#invite=')) {
+        const encoded = hash.slice('#invite='.length);
+        const parsed = decodeInvitePayload(encoded);
+        if (parsed && parsed.partner1) {
+          weddingData = parsed;
+          isPreviewMode = false;
+          enterGuestExperience(false);
+          return;
+        }
+      }
+
+      // Otherwise load draft from localStorage if available
+      try {
+        const saved = localStorage.getItem('vivah_amor_draft_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.partner1) weddingData = parsed;
+        }
+      } catch (e) {}
+
+      renderWizardTabs();
+      renderWizardStep();
+    }
+
+    function resetToSample() {
+      weddingData = JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+      saveDraftLocally();
+      renderWizardTabs();
+      renderWizardStep();
+      showToast('Restored Indian–Spanish sample wedding!', '🪔');
+    }
+
+    /**
+     * =========================================================================
+     * BUILDER WIZARD RENDERING & HANDLERS
+     * =========================================================================
+     */
+    function renderWizardTabs() {
+      const tabsEl = document.getElementById('wizard-tabs');
+      tabsEl.innerHTML = WIZARD_STEPS.map((step, idx) => {
+        const active = idx === currentWizardStep;
+        const completed = idx < currentWizardStep;
+        return `
+          <button onclick="goToStep(${idx})" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
+            active
+              ? 'bg-crimson-800 text-ivory shadow-sm'
+              : completed
+                ? 'bg-amber-200/70 text-crimson-900 hover:bg-amber-200'
+                : 'bg-white text-stone-600 hover:bg-amber-100/60 border border-amber-200/60'
+          }">
+            <span>${step.icon}</span>
+            <span>${step.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev-step').disabled = currentWizardStep === 0;
+      const nextBtn = document.getElementById('btn-next-step');
+      if (currentWizardStep === WIZARD_STEPS.length - 1) {
+        nextBtn.textContent = 'Preview Guest Invitation ✨';
+        nextBtn.onclick = () => openGuestPreview();
+      } else {
+        nextBtn.textContent = 'Next Section →';
+        nextBtn.onclick = () => changeStep(1);
+      }
+    }
+
+    function goToStep(idx) {
+      currentWizardStep = idx;
+      renderWizardTabs();
+      renderWizardStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changeStep(delta) {
+      const next = currentWizardStep + delta;
+      if (next >= 0 && next < WIZARD_STEPS.length) {
+        goToStep(next);
+      }
+    }
+
+    function renderLangSwitcherBar() {
+      const enabled = weddingData.enabledLangs.length ? weddingData.enabledLangs : ['en'];
+      if (!enabled.includes(activeEditLang)) activeEditLang = enabled[0];
+      return `
+        <div class="flex flex-wrap items-center gap-2 bg-amber-50 p-2 rounded-2xl border border-amber-200/80 mb-4">
+          <span class="text-xs font-semibold text-stone-600 px-2">Editing Text Language:</span>
+          ${enabled.map(code => {
+            const meta = LANG_META[code];
+            const isSelected = activeEditLang === code;
+            return `
+              <button type="button" onclick="setEditLang('${code}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
+                isSelected ? 'bg-crimson-800 text-ivory shadow-sm' : 'bg-white text-stone-700 hover:bg-amber-100'
+              }">
+                <span>${meta.flag}</span>
+                <span>${meta.nativeName}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function setEditLang(code) {
+      activeEditLang = code;
+      renderWizardStep();
+    }
+
+    function renderWizardStep() {
+      const container = document.getElementById('wizard-step-container');
+      const stepId = WIZARD_STEPS[currentWizardStep].id;
+
+      if (stepId === 'couple') {
+        container.innerHTML = `
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-crimson-800 text-xs font-bold mb-2">Step 1 of 4</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900">Couple & Family Hosts</h2>
+            <p class="text-sm text-stone-600 mt-1">Include pronunciation hints so Indian and Spanish relatives can say each other’s names effortlessly.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div class="p-4 rounded-2xl bg-saffron-50 border border-amber-200/80">
+              <label class="block text-xs font-bold uppercase tracking-wider text-crimson-800 mb-1.5">Partner 1 Full Name</label>
+              <input type="text" value="${escapeHtml(weddingData.partner1)}" oninput="updateField('partner1', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="e.g. Aarav Sharma" />
+              <label class="block text-xs font-medium text-stone-600 mt-3 mb-1">Pronunciation Guide (Optional)</label>
+              <input type="text" value="${escapeHtml(weddingData.partner1Hint)}" oninput="updateField('partner1Hint', this.value)"
+                class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="e.g. Ah-ruhv Shar-mah" />
+            </div>
+
+            <div class="p-4 rounded-2xl bg-saffron-50 border border-amber-200/80">
+              <label class="block text-xs font-bold uppercase tracking-wider text-crimson-800 mb-1.5">Partner 2 Full Name</label>
+              <input type="text" value="${escapeHtml(weddingData.partner2)}" oninput="updateField('partner2', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="e.g. Lucía Fernández" />
+              <label class="block text-xs font-medium text-stone-600 mt-3 mb-1">Pronunciation Guide (Optional)</label>
+              <input type="text" value="${escapeHtml(weddingData.partner2Hint)}" oninput="updateField('partner2Hint', this.value)"
+                class="w-full px-3.5 py-2 rounded-xl border border-amber-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="e.g. Loo-see-ah Fer-nahn-deth" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Partner 1 Parents / Family Hosts</label>
+              <input type="text" value="${escapeHtml(weddingData.partner1Parents)}" oninput="updateField('partner1Parents', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="Mrs. Meera & Mr. Rajesh Sharma" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Partner 2 Parents / Family Hosts</label>
+              <input type="text" value="${escapeHtml(weddingData.partner2Parents)}" oninput="updateField('partner2Parents', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="Sra. Carmen & Sr. Alejandro Fernández" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">Welcome Message / Couple Story (Multilingual)</label>
+            ${renderLangSwitcherBar()}
+            <textarea rows="3" oninput="updateLocalizedField('welcomeNote', '${activeEditLang}', this.value)"
+              class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800"
+              placeholder="Write a warm welcome message in ${LANG_META[activeEditLang].nativeName}...">${escapeHtml(weddingData.welcomeNote[activeEditLang] || '')}</textarea>
+          </div>
+        `;
+      }
+
+      if (stepId === 'languages') {
+        container.innerHTML = `
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-crimson-800 text-xs font-bold mb-2">Step 2 of 4</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900">Guest Languages & Destination</h2>
+            <p class="text-sm text-stone-600 mt-1">Guests will see these language buttons immediately when they tap your WhatsApp link.</p>
+          </div>
+
+          <div class="mb-7">
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-3">Enabled Invitation Languages (Select at least 1)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${Object.values(LANG_META).map(lang => {
+                const checked = weddingData.enabledLangs.includes(lang.code);
+                return `
+                  <label class="flex items-center justify-between p-4 rounded-2xl border-2 cursor-pointer transition ${
+                    checked ? 'border-crimson-800 bg-saffron-50' : 'border-stone-200 bg-white hover:bg-stone-50'
+                  }">
+                    <div class="flex items-center gap-3">
+                      <span class="text-2xl">${lang.flag}</span>
+                      <div>
+                        <div class="font-bold text-sm text-stone-900">${lang.nativeName}</div>
+                        <div class="text-xs text-stone-500">${lang.subtitle}</div>
+                      </div>
+                    </div>
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleLanguage('${lang.code}')"
+                      class="w-5 h-5 accent-crimson-800 rounded" />
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Wedding Dates Summary</label>
+              <input type="text" value="${escapeHtml(weddingData.weddingDatesDisplay)}" oninput="updateField('weddingDatesDisplay', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="November 20 – 22, 2026" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">City & Country</label>
+              <input type="text" value="${escapeHtml(weddingData.cityCountry)}" oninput="updateField('cityCountry', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="Udaipur, Rajasthan, India" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Main Palace / Venue Name</label>
+              <input type="text" value="${escapeHtml(weddingData.mainVenue)}" oninput="updateField('mainVenue', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Google Maps Link</label>
+              <input type="url" value="${escapeHtml(weddingData.mainMapUrl)}" oninput="updateField('mainMapUrl', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="https://maps.google.com/..." />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Travel, Airport & Accommodation Note</label>
+            <textarea rows="2" oninput="updateField('travelNote', this.value)"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">${escapeHtml(weddingData.travelNote)}</textarea>
+          </div>
+        `;
+      }
+
+      if (stepId === 'events') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-crimson-800 text-xs font-bold mb-2">Step 3 of 4</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900">Hindu–Spanish Events & Rituals</h2>
+              <p class="text-sm text-stone-600 mt-1">Each event becomes its own interactive swipe slide with cultural explanations for international guests.</p>
+            </div>
+            <button type="button" onclick="addEvent()" class="px-4 py-2.5 rounded-2xl bg-crimson-800 text-ivory text-xs font-semibold hover:bg-crimson-900 shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Event / Ritual</span>
+            </button>
+          </div>
+
+          ${renderLangSwitcherBar()}
+
+          <div class="space-y-5">
+            ${weddingData.events.map((ev, index) => `
+              <div class="rounded-2xl border border-amber-300/90 bg-saffron-50/60 p-4 sm:p-5 relative">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-amber-200">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-crimson-800 text-ivory text-xs font-bold flex items-center justify-center">${index + 1}</span>
+                    <input type="text" value="${escapeHtml(ev.icon)}" oninput="updateEventField(${index}, 'icon', this.value)"
+                      class="w-11 text-center py-1 rounded-lg border border-amber-300 bg-white text-base" title="Event Emoji Icon" />
+                    <input type="text" value="${escapeHtml(ev.tag)}" oninput="updateEventField(${index}, 'tag', this.value)"
+                      class="px-2.5 py-1 rounded-lg border border-amber-300 bg-white text-xs font-semibold text-crimson-900" placeholder="Ritual Tag" />
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${index > 0 ? `<button type="button" onclick="moveEvent(${index}, -1)" class="p-1.5 rounded-lg bg-white border border-stone-200 text-xs hover:bg-stone-100" title="Move Up">↑</button>` : ''}
+                    ${index < weddingData.events.length - 1 ? `<button type="button" onclick="moveEvent(${index}, 1)" class="p-1.5 rounded-lg bg-white border border-stone-200 text-xs hover:bg-stone-100" title="Move Down">↓</button>` : ''}
+                    ${weddingData.events.length > 1 ? `<button type="button" onclick="removeEvent(${index})" class="px-2.5 py-1.5 rounded-lg bg-red-100 text-red-800 text-xs font-semibold hover:bg-red-200">Remove</button>` : ''}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-3.5">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Event Name (${LANG_META[activeEditLang].nativeName})</label>
+                    <input type="text" value="${escapeHtml(ev.title[activeEditLang] || '')}" oninput="updateEventLocalized(${index}, 'title', '${activeEditLang}', this.value)"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Dress Code (${LANG_META[activeEditLang].nativeName})</label>
+                    <input type="text" value="${escapeHtml(ev.dressCode[activeEditLang] || '')}" oninput="updateEventLocalized(${index}, 'dressCode', '${activeEditLang}', this.value)"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Date</label>
+                    <input type="text" value="${escapeHtml(ev.date)}" oninput="updateEventField(${index}, 'date', this.value)"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Time</label>
+                    <input type="text" value="${escapeHtml(ev.time)}" oninput="updateEventField(${index}, 'time', this.value)"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Venue / Courtyard</label>
+                    <input type="text" value="${escapeHtml(ev.venue)}" oninput="updateEventField(${index}, 'venue', this.value)"
+                      class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">Ritual Significance & What Guests Should Expect (${LANG_META[activeEditLang].nativeName})</label>
+                  <textarea rows="2" oninput="updateEventLocalized(${index}, 'ritualInfo', '${activeEditLang}', this.value)"
+                    class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs leading-relaxed">${escapeHtml(ev.ritualInfo[activeEditLang] || '')}</textarea>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (stepId === 'share') {
+        const shareUrl = generateShareableUrl();
+        const whatsappText = encodeURIComponent(`${weddingData.whatsappInviteIntro}\n\n${shareUrl}`);
+        const whatsappHref = `https://wa.me/?text=${whatsappText}`;
+
+        container.innerHTML = `
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-crimson-800 text-xs font-bold mb-2">Step 4 of 4</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900">RSVP Settings & WhatsApp Link</h2>
+            <p class="text-sm text-stone-600 mt-1">Configure where guest RSVPs are sent and generate your instant WhatsApp / SMS invitation link.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Couple / Planner WhatsApp Number (with Country Code)</label>
+              <input type="tel" value="${escapeHtml(weddingData.rsvpWhatsapp)}" oninput="updateField('rsvpWhatsapp', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="e.g. 34600123456 or 919811122233" />
+              <p class="text-[11px] text-stone-500 mt-1">Digits only with country code (no + or spaces). Guest RSVPs open directly into this chat.</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">RSVP Deadline Date</label>
+              <input type="text" value="${escapeHtml(weddingData.rsvpDeadline)}" oninput="updateField('rsvpDeadline', this.value)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" placeholder="October 1, 2026" />
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">WhatsApp / SMS Cover Message</label>
+            <textarea rows="2" oninput="updateField('whatsappInviteIntro', this.value); refreshShareLinks();"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800">${escapeHtml(weddingData.whatsappInviteIntro)}</textarea>
+          </div>
+
+          <!-- Share Box -->
+          <div class="rounded-3xl bg-gradient-to-br from-crimson-900 to-crimson-800 text-ivory p-5 sm:p-6 border border-gold/50 shadow-lg">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <span>🔗</span>
+              <span>Your Self-Contained Invitation Link Ready</span>
+            </div>
+            <p class="text-xs text-amber-100/85 mb-4">
+              All your languages, schedules, and ritual descriptions are embedded right inside this link—no database or login required for guests!
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-2 mb-4">
+              <input id="generated-link-input" type="text" readonly value="${escapeHtml(shareUrl)}"
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/30 border border-gold/40 text-amber-100 text-xs font-mono select-all focus:outline-none" />
+              <button type="button" onclick="copyShareLink()"
+                class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-crimson-900 font-bold text-xs transition shrink-0">
+                Copy Link 📋
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a id="wa-share-anchor" href="${whatsappHref}" target="_blank" rel="noopener"
+                class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-md transition">
+                <span>💬 Send via WhatsApp</span>
+              </a>
+              <button type="button" onclick="openGuestPreview()"
+                class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-ivory hover:bg-amber-50 text-crimson-900 font-bold text-sm shadow-md transition">
+                <span>📱 Test Guest Experience</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateField(key, val) {
+      weddingData[key] = val;
+      saveDraftLocally();
+    }
+
+    function updateLocalizedField(key, langCode, val) {
+      if (!weddingData[key]) weddingData[key] = {};
+      weddingData[key][langCode] = val;
+      saveDraftLocally();
+    }
+
+    function toggleLanguage(code) {
+      const idx = weddingData.enabledLangs.indexOf(code);
+      if (idx > -1) {
+        if (weddingData.enabledLangs.length === 1) {
+          showToast('At least one language must remain active.', '⚠️');
+          renderWizardStep();
+          return;
+        }
+        weddingData.enabledLangs.splice(idx, 1);
+      } else {
+        weddingData.enabledLangs.push(code);
+      }
+      saveDraftLocally();
+      renderWizardStep();
+    }
+
+    function updateEventField(idx, field, val) {
+      weddingData.events[idx][field] = val;
+      saveDraftLocally();
+    }
+
+    function updateEventLocalized(idx, field, langCode, val) {
+      if (!weddingData.events[idx][field]) weddingData.events[idx][field] = {};
+      weddingData.events[idx][field][langCode] = val;
+      saveDraftLocally();
+    }
+
+    function addEvent() {
+      weddingData.events.push({
+        id: 'evt-' + Date.now(),
+        icon: '🪔',
+        tag: 'Special Ceremony',
+        date: weddingData.weddingDatesDisplay,
+        time: '6:00 PM',
+        venue: weddingData.mainVenue,
+        mapUrl: weddingData.mainMapUrl,
+        title: {
+          en: 'Sacred Blessing & Gathering',
+          es: 'Bendición Sagrada y Encuentro',
+          hi: 'शुभ आशीर्वाद समारोह',
+          te: 'శుభ ఆశీర్వాద వేడుక'
+        },
+        dressCode: {
+          en: 'Festive Indian or Spanish Attire',
+          es: 'Traje Festivo Indio o Español',
+          hi: 'उत्सव परिधान',
+          te: 'పండుగ వస్త్రధారణ'
+        },
+        ritualInfo: {
+          en: 'Describe what happens during this ritual so all guests feel welcomed and informed.',
+          es: 'Describe qué sucede en este ritual para que todos los invitados comprendan su significado.',
+          hi: 'इस रस्म के महत्व के बारे में लिखें।',
+          te: 'ఈ వేడుక విశిష్టత గురించి వివరించండి.'
+        }
+      });
+      saveDraftLocally();
+      renderWizardStep();
+      showToast('Added new event slide!', '🪔');
+    }
+
+    function removeEvent(idx) {
+      weddingData.events.splice(idx, 1);
+      saveDraftLocally();
+      renderWizardStep();
+    }
+
+    function moveEvent(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= weddingData.events.length) return;
+      const temp = weddingData.events[idx];
+      weddingData.events[idx] = weddingData.events[target];
+      weddingData.events[target] = temp;
+      saveDraftLocally();
+      renderWizardStep();
+    }
+
+    function generateShareableUrl() {
+      const baseUrl = window.location.href.split('#')[0];
+      const payload = encodeInvitePayload(weddingData);
+      return `${baseUrl}#invite=${payload}`;
+    }
+
+    function refreshShareLinks() {
+      const urlInput = document.getElementById('generated-link-input');
+      const waAnchor = document.getElementById('wa-share-anchor');
+      if (urlInput && waAnchor) {
+        const shareUrl = generateShareableUrl();
+        urlInput.value = shareUrl;
+        const whatsappText = encodeURIComponent(`${weddingData.whatsappInviteIntro}\n\n${shareUrl}`);
+        waAnchor.href = `https://wa.me/?text=${whatsappText}`;
+      }
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById('generated-link-input');
+      if (!input) return;
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Invitation link copied! Ready to paste in WhatsApp or SMS.', '📋');
+      } catch (err) {
+        showToast('Please select and copy the link manually.', '🔗');
+      }
+    }
+
+    /**
+     * =========================================================================
+     * GUEST EXPERIENCE (LANGUAGE SPLASH + TOUCH & SLIDE STORY DECK)
+     * =========================================================================
+     */
+    function openGuestPreview() {
+      isPreviewMode = true;
+      enterGuestExperience(true);
+    }
+
+    function exitGuestPreview() {
+      document.getElementById('guest-view').classList.add('hidden');
+      document.getElementById('builder-view').classList.remove('hidden');
+    }
+
+    function enterGuestExperience(showBackToBuilder) {
+      document.getElementById('builder-view').classList.add('hidden');
+      const guestView = document.getElementById('guest-view');
+      guestView.classList.remove('hidden');
+
+      const exitBtn = document.getElementById('exit-preview-btn');
+      const spacer = document.getElementById('spacer-left');
+      if (showBackToBuilder) {
+        exitBtn.classList.remove('hidden');
+        exitBtn.classList.add('flex');
+        spacer.classList.add('hidden');
+      } else {
+        exitBtn.classList.add('hidden');
+        exitBtn.classList.remove('flex');
+        spacer.classList.remove('hidden');
+      }
+
+      showLanguageSplash();
+    }
+
+    function showLanguageSplash() {
+      document.getElementById('language-splash').classList.remove('hidden');
+      document.getElementById('story-deck-wrapper').classList.add('hidden');
+      document.getElementById('switch-lang-pill').classList.add('hidden');
+
+      document.getElementById('splash-couple-names').textContent = `${weddingData.partner1} & ${weddingData.partner2}`;
+      document.getElementById('splash-dates-city').textContent = `${weddingData.cityCountry} • ${weddingData.weddingDatesDisplay}`;
+
+      const enabled = weddingData.enabledLangs.length ? weddingData.enabledLangs : ['en'];
+      const grid = document.getElementById('language-buttons-grid');
+      grid.innerHTML = enabled.map(code => {
+        const meta = LANG_META[code];
+        return `
+          <button onclick="selectGuestLanguage('${code}')"
+            class="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-gradient-to-r from-saffron-50 to-amber-100/70 hover:from-crimson-800 hover:to-terracotta-600 text-crimson-900 hover:text-ivory border border-gold/60 shadow-sm active:scale-[0.98] transition-all group">
+            <div class="flex items-center gap-3.5 text-left">
+              <span class="text-2xl">${meta.flag}</span>
+              <div>
+                <div class="font-bold text-base leading-tight">${meta.nativeName}</div>
+                <div class="text-xs opacity-75">${meta.subtitle}</div>
+              </div>
+            </div>
+            <span class="text-lg font-bold group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGuestLanguage(code) {
+      guestLang = code;
+      currentSlideIndex = 0;
+
+      document.getElementById('language-splash').classList.add('hidden');
+      document.getElementById('story-deck-wrapper').classList.remove('hidden');
+
+      const pill = document.getElementById('switch-lang-pill');
+      pill.classList.remove('hidden');
+      pill.classList.add('flex');
+      document.getElementById('current-lang-label').textContent = LANG_META[code].nativeName;
+
+      renderStorySlide();
+    }
+
+    function getLocalizedText(obj, fallback = '') {
+      if (!obj) return fallback;
+      return obj[guestLang] || obj['en'] || Object.values(obj)[0] || fallback;
+    }
+
+    function getTotalSlides() {
+      // Slide 0: Royal Cover
+      // Slide 1: Our Story & Families
+      // Slides 2 .. (1 + events.length): Event Slides
+      // Last Slide: RSVP & Calendar
+      return 3 + weddingData.events.length;
+    }
+
+    function navigateSlide(delta) {
+      const total = getTotalSlides();
+      const next = currentSlideIndex + delta;
+      if (next >= 0 && next < total) {
+        currentSlideIndex = next;
+        renderStorySlide();
+      }
+    }
+
+    function jumpToSlide(idx) {
+      currentSlideIndex = idx;
+      renderStorySlide();
+    }
+
+    function renderStorySlide() {
+      const t = LANG_META[guestLang] || LANG_META.en;
+      const total = getTotalSlides();
+
+      // Update Progress Segments
+      const progressContainer = document.getElementById('story-progress-bars');
+      progressContainer.innerHTML = Array.from({ length: total }).map((_, idx) => `
+        <button onclick="jumpToSlide(${idx})" aria-label="Slide ${idx + 1}"
+          class="h-1.5 flex-1 rounded-full transition-all duration-300 ${
+            idx <= currentSlideIndex ? 'bg-amber-300 shadow-sm' : 'bg-white/25 hover:bg-white/40'
+          }"></button>
+      `).join('');
+
+      // Update Footer Buttons
+      document.getElementById('btn-slide-prev').disabled = currentSlideIndex === 0;
+      document.getElementById('lbl-prev').textContent = t.prev;
+      document.getElementById('lbl-next').textContent = currentSlideIndex === total - 1 ? '✓' : t.next;
+      document.getElementById('btn-slide-next').style.visibility = currentSlideIndex === total - 1 ? 'hidden' : 'visible';
+      document.getElementById('slide-counter').textContent = `${currentSlideIndex + 1} / ${total}`;
+      document.getElementById('lbl-swipe-hint').textContent = t.swipeHint;
+
+      const slideEl = document.getElementById('slide-content');
+      slideEl.scrollTop = 0;
+
+      // SLIDE 0: ROYAL COVER & HINDU-SPANISH BLESSING
+      if (currentSlideIndex === 0) {
+        slideEl.innerHTML = `
+          <div class="my-auto text-center animate-fade-up py-2">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-crimson-800/10 border border-gold/50 text-crimson-800 text-2xl mb-3">
+              ॐ
+            </div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-crimson-800 mb-3">
+              ${escapeHtml(t.blessingTop)}
+            </p>
+
+            <p class="text-xs text-stone-600 italic mb-2">${escapeHtml(t.togetherWith)}</p>
+
+            <div class="my-4 py-4 px-3 rounded-2xl bg-gradient-to-b from-saffron-100/70 to-transparent border-y border-gold/40">
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson-900 leading-tight">
+                ${escapeHtml(weddingData.partner1)}
+              </h1>
+              ${weddingData.partner1Hint ? `<p class="text-[11px] text-stone-500 mt-0.5">(${escapeHtml(weddingData.partner1Hint)})</p>` : ''}
+
+              <div class="my-2 flex items-center justify-center gap-3 text-gold">
+                <span class="h-px w-10 bg-gold/60"></span>
+                <span class="font-display italic text-xl text-terracotta-600">&amp;</span>
+                <span class="h-px w-10 bg-gold/60"></span>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-crimson-900 leading-tight">
+                ${escapeHtml(weddingData.partner2)}
+              </h1>
+              ${weddingData.partner2Hint ? `<p class="text-[11px] text-stone-500 mt-0.5">(${escapeHtml(weddingData.partner2Hint)})</p>` : ''}
+            </div>
+
+            <p class="text-sm text-stone-700 leading-relaxed max-w-xs mx-auto mb-5">
+              ${escapeHtml(t.cordiallyInvite)}
+            </p>
+
+            <div class="inline-block px-4 py-2.5 rounded-2xl bg-crimson-900 text-amber-100 shadow-md">
+              <div class="text-xs font-bold tracking-wide">${escapeHtml(weddingData.weddingDatesDisplay)}</div>
+              <div class="text-[11px] text-amber-300/90 mt-0.5">📍 ${escapeHtml(weddingData.cityCountry)}</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // SLIDE 1: OUR STORY, FAMILIES & VENUE OVERVIEW
+      if (currentSlideIndex === 1) {
+        const story = getLocalizedText(weddingData.welcomeNote);
+        slideEl.innerHTML = `
+          <div class="animate-fade-up space-y-4">
+            <div class="text-center">
+              <span class="text-xs font-bold uppercase tracking-widest text-terracotta-600">🪔 • 🇪🇸 • 🇮🇳</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900 mt-1">${escapeHtml(t.ourStoryTitle)}</h2>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-saffron-100/60 border border-gold/40 text-sm text-stone-800 leading-relaxed italic text-center">
+              “${escapeHtml(story)}”
+            </div>
+
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-crimson-800 text-center">${escapeHtml(t.hostsTitle)}</h3>
+              <div class="p-3.5 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+                <div class="text-[11px] font-semibold text-stone-500">${escapeHtml(t.brideSideLabel)} ${escapeHtml(weddingData.partner1.split(' ')[0])}</div>
+                <div class="text-sm font-bold text-stone-900">${escapeHtml(weddingData.partner1Parents)}</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white border border-amber-200/80 shadow-xs">
+                <div class="text-[11px] font-semibold text-stone-500">${escapeHtml(t.groomSideLabel)} ${escapeHtml(weddingData.partner2.split(' ')[0])}</div>
+                <div class="text-sm font-bold text-stone-900">${escapeHtml(weddingData.partner2Parents)}</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase text-crimson-800">${escapeHtml(t.venueLabel)}</div>
+                <div class="text-xs font-semibold text-stone-800">${escapeHtml(weddingData.mainVenue)}</div>
+              </div>
+              <a href="${escapeHtml(weddingData.mainMapUrl)}" target="_blank" rel="noopener"
+                class="px-3 py-2 rounded-xl bg-crimson-800 text-ivory text-[11px] font-semibold shrink-0 hover:bg-crimson-900">
+                ${escapeHtml(t.openMap)} ↗
+              </a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // SLIDES 2 .. (1 + events.length): INDIVIDUAL EVENT & RITUAL SLIDES
+      const eventIndex = currentSlideIndex - 2;
+      if (eventIndex >= 0 && eventIndex < weddingData.events.length) {
+        const ev = weddingData.events[eventIndex];
+        const evTitle = getLocalizedText(ev.title);
+        const evDress = getLocalizedText(ev.dressCode);
+        const evRitual = getLocalizedText(ev.ritualInfo);
+
+        slideEl.innerHTML = `
+          <div class="animate-fade-up space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-crimson-800/10 text-crimson-900 text-[11px] font-bold">
+                ${escapeHtml(ev.tag)}
+              </span>
+              <span class="text-2xl">${escapeHtml(ev.icon)}</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900 leading-tight">
+                ${escapeHtml(evTitle)}
+              </h2>
+              <div class="mt-2.5 flex flex-wrap gap-2 text-xs font-medium text-stone-700">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-200">📅 ${escapeHtml(ev.date)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-200">⏰ ${escapeHtml(ev.time)}</span>
+              </div>
+            </div>
+
+            <!-- Ritual Explanation Card -->
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-saffron-100/80 to-amber-50 border border-gold/50">
+              <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-crimson-800 mb-1.5">
+                <span>✨</span>
+                <span>${escapeHtml(t.ritualGuideLabel)}</span>
+              </div>
+              <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">
+                ${escapeHtml(evRitual)}
+              </p>
+            </div>
+
+            <!-- Dress Code & Venue Details -->
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-2xl bg-white border border-amber-200/80">
+                <div class="text-[11px] font-bold uppercase text-terracotta-600">👗 ${escapeHtml(t.dressCodeLabel)}</div>
+                <div class="text-xs sm:text-sm font-semibold text-stone-900 mt-0.5">${escapeHtml(evDress)}</div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-white border border-amber-200/80 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-terracotta-600">📍 ${escapeHtml(t.venueLabel)}</div>
+                  <div class="text-xs sm:text-sm font-semibold text-stone-900 mt-0.5">${escapeHtml(ev.venue)}</div>
+                </div>
+                <a href="${escapeHtml(ev.mapUrl || weddingData.mainMapUrl)}" target="_blank" rel="noopener"
+                  class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-crimson-900 text-[11px] font-bold shrink-0">
+                  ${escapeHtml(t.openMap)} ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // FINAL SLIDE: INTERACTIVE WHATSAPP RSVP & CALENDAR DOWNLOAD
+      slideEl.innerHTML = `
+        <div class="animate-fade-up space-y-3.5">
+          <div class="text-center">
+            <span class="text-2xl">💌</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-crimson-900">${escapeHtml(t.rsvpTitle)}</h2>
+            <p class="text-xs text-stone-600 mt-0.5">${escapeHtml(t.rsvpSubtitle)}</p>
+          </div>
+
+          <div class="space-y-3 bg-white p-4 rounded-2xl border border-amber-200/90 shadow-xs">
+            <div>
+              <input id="rsvp-guest-name" type="text" placeholder="${escapeHtml(t.guestNamePlaceholder)}"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-800" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-amber-200 bg-saffron-50 cursor-pointer text-xs font-semibold text-crimson-900">
+                <input type="radio" name="rsvp-status" value="Yes" checked class="accent-crimson-800 w-4 h-4" />
+                <span>${escapeHtml(t.attendingYes)}</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-stone-200 bg-stone-50 cursor-pointer text-xs font-medium text-stone-700">
+                <input type="radio" name="rsvp-status" value="No" class="accent-crimson-800 w-4 h-4" />
+                <span>${escapeHtml(t.attendingNo)}</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-stone-500 mb-1">${escapeHtml(t.guestCountLabel)}</label>
+                <select id="rsvp-count" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5+">5+ Family</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase text-stone-500 mb-1">${escapeHtml(t.dietaryLabel)}</label>
+                <select id="rsvp-diet" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold bg-white">
+                  ${weddingData.dietaryOptions.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <textarea id="rsvp-notes" rows="2" placeholder="${escapeHtml(t.notesPlaceholder)}"
+                class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-crimson-800"></textarea>
+            </div>
+
+            <button type="button" onclick="submitWhatsappRsvp()"
+              class="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>💬 ${escapeHtml(t.sendWhatsappRsvp)}</span>
+            </button>
+          </div>
+
+          <button type="button" onclick="downloadIcsCalendar()"
+            class="w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-crimson-900 font-semibold text-xs border border-amber-300 transition">
+            📅 ${escapeHtml(t.addToCalendar)}
+          </button>
+        </div>
+      `;
+    }
+
+    function submitWhatsappRsvp() {
+      const name = (document.getElementById('rsvp-guest-name')?.value || '').trim() || 'A Loving Guest';
+      const statusEl = document.querySelector('input[name="rsvp-status"]:checked');
+      const attending = statusEl ? statusEl.value : 'Yes';
+      const count = document.getElementById('rsvp-count')?.value || '1';
+      const diet = document.getElementById('rsvp-diet')?.value || 'Vegetarian';
+      const notes = (document.getElementById('rsvp-notes')?.value || '').trim();
+
+      const msgLines = [
+        `🙏✨ *Wedding RSVP — ${weddingData.partner1} & ${weddingData.partner2}*`,
+        `• *Guest:* ${name}`,
+        `• *Attending:* ${attending === 'Yes' ? 'Yes, joyfully attending! 🎉' : 'Unable to attend 💌'}`,
+        attending === 'Yes' ? `• *Party Size:* ${count}` : null,
+        attending === 'Yes' ? `• *Dietary:* ${diet}` : null,
+        notes ? `• *Note:* ${notes}` : null
+      ].filter(Boolean).join('\n');
+
+      const cleanPhone = (weddingData.rsvpWhatsapp || '').replace(/\D/g, '');
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msgLines)}`
+        : `https://wa.me/?text=${encodeURIComponent(msgLines)}`;
+
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function downloadIcsCalendar() {
+      const title = `${weddingData.partner1} & ${weddingData.partner2} — Hindu-Spanish Wedding`;
+      const desc = `Join us in ${weddingData.cityCountry} at ${weddingData.mainVenue}.`;
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Vivah & Amor Studio//Wedding Invitation//EN',
+        'BEGIN:VEVENT',
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${desc}`,
+        `LOCATION:${weddingData.mainVenue}, ${weddingData.cityCountry}`,
+        'DTSTART:20261120T120000Z',
+        'DTEND:20261122T220000Z',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Indian-Spanish-Wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite (.ics) downloaded!', '📅');
+    }
+
+    /**
+     * Touch Swipe & Keyboard Navigation for Guest Story Deck
+     */
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const swipeArea = document.getElementById('swipe-area');
+    swipeArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      // Only trigger horizontal slide if swipe is predominantly horizontal
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) navigateSlide(1);
+        else navigateSlide(-1);
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      const guestVisible = !document.getElementById('guest-view').classList.contains('hidden');
+      const deckVisible = !document.getElementById('story-deck-wrapper').classList.contains('hidden');
+      if (!guestVisible || !deckVisible) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+
+      if (e.key === 'ArrowRight') navigateSlide(1);
+      if (e.key === 'ArrowLeft') navigateSlide(-1);
+    });
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', loadInitialState);
+  </script>
+</body>
+</html>
